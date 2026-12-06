@@ -101,7 +101,7 @@ public class LoginFrame extends javax.swing.JFrame {
         }
 
         dispose();
-        new BankMiniFrame().setVisible(true);
+        new BankMiniFrame(username).setVisible(true);
     }//GEN-LAST:event_loginButtonActionPerformed
 
     /**

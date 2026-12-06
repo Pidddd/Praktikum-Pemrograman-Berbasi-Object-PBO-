@@ -13,6 +13,7 @@ import org.apache.commons.dbutils.ResultSetHandler;
 import org.sqlite.SQLiteDataSource;
 
 public class JdbcUserRepository implements UserRepository {
+
     private QueryRunner run;
 
     public JdbcUserRepository(String databasePath) {
@@ -36,6 +37,7 @@ public class JdbcUserRepository implements UserRepository {
 
     private void seedDefaultUsers() {
         addUserIfMissing("teller1", "teller123");
+        addUserIfMissing("teller2", "teller456");
     }
 
     private void addUserIfMissing(String username, String password) {
@@ -64,6 +66,7 @@ public class JdbcUserRepository implements UserRepository {
     }
 
     private static class UserHandler implements ResultSetHandler<User> {
+
         @Override
         public User handle(ResultSet rs) throws SQLException {
             return rs.next() ? new User(rs.getString("username"), rs.getString("password_hash")) : null;

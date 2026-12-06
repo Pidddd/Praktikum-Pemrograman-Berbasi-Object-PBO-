@@ -13,7 +13,12 @@ public class BankMiniFrame extends javax.swing.JFrame {
     private Bank bank;
 
     public BankMiniFrame() {
+        this("Guest");
+    }
+
+    public BankMiniFrame(String username) {
         initComponents();
+        setTitle("Bank Mini - Logged in as: " + username);
         bank = new Bank(new JdbcAccountRepository("bankmini.db"));
         seedSampleAccountsIfEmpty();
         loadAccounts();
